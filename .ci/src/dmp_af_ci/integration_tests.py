@@ -37,6 +37,19 @@ UV_VERSION = '0.8.19'
 @object_type
 class IntegrationTests:
     @staticmethod
+    def _is_supported(python_version: Version, airflow_version: Version) -> bool:
+        """
+        Checks that the Airflow version supports the Python version.
+        """
+        if airflow_version < Version('2.9.0') and python_version > Version('3.11'):
+            return False
+        if airflow_version < Version('3.1.2') and python_version >= Version('3.13'):
+            return False
+        if airflow_version >= Version('3.4.0') and python_version < Version('3.11'):
+            return False
+        return True
+
+    @staticmethod
     async def _get_all_available_package_versions(package_name: str) -> list[Version]:
         """
         Helper to get all available package versions from PyPI
@@ -346,9 +359,7 @@ class IntegrationTests:
         """
         Tests one version combination.
         """
-        if Version(airflow_version) < Version('2.9.0') and Version(python_version) > Version('3.11'):
-            return 'skipped'
-        if Version(python_version) >= Version('3.13') and Version(airflow_version) < Version('3.1.2'):
+        if not self._is_supported(Version(python_version), Version(airflow_version)):
             return 'skipped'
 
         return await self._test_one_versions_combination_impl(
@@ -389,7 +400,7 @@ class IntegrationTests:
 
         for python_version in python_versions:
             for airflow_version in airflow_versions:
-                if airflow_version < Version('2.9.0') and python_version > Version('3.11'):
+                if not self._is_supported(python_version, airflow_version):
                     continue
                 async with anyio.create_task_group() as tg:
                     for dbt_version in dbt_versions:

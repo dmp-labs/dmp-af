@@ -18,6 +18,7 @@ dmp-af is tested and verified to work with the following version combinations:
 | 3.1.3           | ≥3.10, <3.14    | ≥1.7, ≤1.10       |
 | 3.2.2           | ≥3.10, <3.14    | ≥1.7, ≤1.10       |
 | 3.3.0           | ≥3.10, <3.14    | ≥1.7, ≤1.10       |
+| 3.4.1           | ≥3.11, <3.14    | ≥1.7, ≤1.10       |
 
 !!! tip "Latest Versions"
     We recommend using the latest compatible versions of Airflow and dbt-core for the best experience.
