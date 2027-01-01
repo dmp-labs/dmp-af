@@ -1,6 +1,9 @@
 from typing import TYPE_CHECKING, Optional
 
-from airflow import Dataset
+try:
+    from airflow import Dataset
+except ImportError:
+    from airflow.sdk import Asset as Dataset  # type: ignore[no-redef,attr-defined]
 
 from dmp_af.common.constants import DBT_MODEL_DAG_PARAM
 from dmp_af.common.utils import build_dbt_run_model_bash_extra_options
