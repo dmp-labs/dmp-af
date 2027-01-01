@@ -28,6 +28,7 @@ AIRFLOW_3_VERSIONS = [
     Version('3.2.2'),
     Version('3.3.0'),
     Version('3.3.2'),
+    Version('3.4.1'),
 ]
 
 UV_VERSION = '0.8.19'
